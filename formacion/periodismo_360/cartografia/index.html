@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartografía para ir más lejos. Ruta opcional · Periodismo de datos con IA · Jaime Gutiérrez</title>
+<meta name="description" content="Ruta opcional del curso de periodismo de datos con IA: diez problemas que aparecen al convertir un dato en mapa (coordenadas, proyecciones, formatos, códigos que no cruzan, simplificar, clasificar…), con las viviendas turísticas del INE municipio a municipio y la herramienta gratuita para resolver cada uno.">
+<link rel="canonical" href="https://jaimegutierrez.net/formacion/periodismo_360/cartografia/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Jaime Gutiérrez">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Cartografía para ir más lejos. Ruta opcional">
+<meta property="og:description" content="Diez problemas de cartografía para periodistas, resueltos con las viviendas turísticas del INE en los 8.131 municipios con dato.">
+<meta property="og:url" content="https://jaimegutierrez.net/formacion/periodismo_360/cartografia/">
+<meta property="og:image" content="https://jaimegutierrez.net/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jaime Gutiérrez, periodista de datos en RTVE Noticias">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@JaimeGutierrezH">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Cartografía para ir más lejos. Ruta opcional",
+  "description": "Ruta opcional de autoestudio: coordenadas, proyecciones, vector y ráster, formatos, unir datos por código, simplificar, clasificar, cartogramas, referencias y geocodificación con IA, explicados con las viviendas turísticas del INE por municipio.",
+  "url": "https://jaimegutierrez.net/formacion/periodismo_360/cartografia/",
+  "inLanguage": "es",
+  "learningResourceType": "Ruta opcional",
+  "teaches": ["Cartografía periodística", "Proyecciones", "GeoJSON", "Mapshaper", "QGIS", "Datawrapper", "Mapas de coropletas", "Geocodificación"],
+  "isPartOf": { "@type": "Course", "name": "Periodismo de datos con IA", "url": "https://jaimegutierrez.net/formacion/periodismo_360/" },
+  "author": { "@id": "https://jaimegutierrez.net/#person", "@type": "Person", "name": "Jaime Gutiérrez" }
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../assets/curso.css">
+<link rel="stylesheet" href="../assets/rutas.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="../assets/curso.js" defer></script>
+<script src="../assets/rutas.js" defer></script>
+<script src="cartografia.js" defer></script>
+</head>
+<body class="leccion ruta ruta--cartografia">
+
+<div class="progreso" aria-hidden="true"></div>
+
+<header class="barra">
+  <a class="barra__volver" href="../clase4/#cierre">← Clase 4</a>
+  <span class="barra__titulo">Ruta opcional · Cartografía</span>
+  <div class="barra__acciones"></div>
+</header>
+
+<nav class="indice" aria-label="Estaciones de la ruta">
+  <ol class="indice__lista">
+    <li><a class="indice__enlace" href="#el-dato"><span class="indice__texto">El dato</span></a></li>
+    <li><a class="indice__enlace" href="#coordenadas"><span class="indice__texto">Coordenadas</span></a></li>
+    <li><a class="indice__enlace" href="#proyecciones"><span class="indice__texto">Proyecciones</span></a></li>
+    <li><a class="indice__enlace" href="#vector-raster"><span class="indice__texto">Vector y ráster</span></a></li>
+    <li><a class="indice__enlace" href="#formatos"><span class="indice__texto">Formatos</span></a></li>
+    <li><a class="indice__enlace" href="#unir"><span class="indice__texto">Unir por código</span></a></li>
+    <li><a class="indice__enlace" href="#simplificar"><span class="indice__texto">Simplificar</span></a></li>
+    <li><a class="indice__enlace" href="#clasificar"><span class="indice__texto">Clasificar</span></a></li>
+    <li><a class="indice__enlace" href="#area"><span class="indice__texto">El área engaña</span></a></li>
+    <li><a class="indice__enlace" href="#referencias"><span class="indice__texto">Referencias</span></a></li>
+    <li><a class="indice__enlace" href="#geocodificar"><span class="indice__texto">Geocodificar con IA</span></a></li>
+    <li><a class="indice__enlace" href="#cierre"><span class="indice__texto">Vuestro turno</span></a></li>
+  </ol>
+</nav>
+
+<main>
+
+  <!-- ============ PORTADA ============ -->
+  <section class="portada portada--ruta" data-parada>
+    <div class="portada__capa portada__capa--puntos" data-velocidad="0.15" aria-hidden="true"></div>
+    <svg class="reticula" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="portada__contenido">
+      <p class="portada__antetitulo">Ruta opcional · Clase 4</p>
+      <h1 class="portada__titulo">Cartografía <em>para ir más lejos</em></h1>
+      <p class="portada__entradilla">Diez problemas que aparecen cuando un dato se convierte en mapa, y cómo resolverlos. Un solo hilo: las viviendas turísticas que contó el INE en mayo de 2026, ahora municipio a municipio.</p>
+      <p class="portada__pista"><span class="portada__flecha">↓</span> Cada estación es un problema real con estos datos, y acaba con la herramienta gratuita para resolverlo.</p>
+    </div>
+  </section>
+
+  <!-- ============ EL DATO ============ -->
+  <section class="bloque bloque--blanco" id="el-dato" data-seccion>
+    <div class="bloque__interior">
+      <p class="bloque__etiqueta">El dato</p>
+      <h2 class="bloque__titulo aparece" data-parada>De 52 provincias a 8.131 municipios</h2>
+      <div class="bloque__texto aparece">
+        <p>En la clase 4 pintasteis las viviendas turísticas por provincia. El INE también las publica por municipio, y con ese detalle aparecen los problemas de verdad: códigos que no cruzan, costas que pesan medio mega, pueblos de 27 viviendas que se comen la escala de color.</p>
+        <p>La ruta va de lo básico (dónde está un punto, qué forma tiene la Tierra en un papel) al diseño (qué se pone en el mapa y qué se quita). Las piezas usan los datos reales; las cifras, también.</p>
+      </div>
+      <div class="arranque aparece">
+        <div class="arranque__item"><p class="arranque__cifra">341.001</p><p class="arranque__texto">viviendas turísticas en España en mayo de 2026, según el INE</p></div>
+        <div class="arranque__item"><p class="arranque__cifra">8.131</p><p class="arranque__texto">municipios con dato. Madrid es el que más tiene: 10.836</p></div>
+        <div class="arranque__item arranque__item--acento"><p class="arranque__cifra">33 %</p><p class="arranque__texto">de las viviendas de Valle de Bardají (Huesca) son turísticas: 9 de 27. El máximo de España</p></div>
+      </div>
+      <p class="bloque__nota">Estadística experimental del INE a partir de los anuncios en plataformas como Airbnb o Booking. Cuenta viviendas anunciadas, no viviendas con licencia. La nota de método está al final.</p>
+
+      <div class="escaleta aparece" aria-label="Las diez estaciones">
+        <a class="escaleta__fila" href="#coordenadas"><span class="escaleta__num">01</span><span class="recurso">Base · Coordenadas</span><span class="escaleta__pregunta">¿Dónde está exactamente?</span></a>
+        <a class="escaleta__fila" href="#proyecciones"><span class="escaleta__num">02</span><span class="recurso">Base · Proyecciones</span><span class="escaleta__pregunta">¿Qué tamaño tiene España?</span></a>
+        <a class="escaleta__fila" href="#vector-raster"><span class="escaleta__num">03</span><span class="recurso">Datos · Vector y ráster</span><span class="escaleta__pregunta">¿Líneas o píxeles?</span></a>
+        <a class="escaleta__fila" href="#formatos"><span class="escaleta__num">04</span><span class="recurso">Datos · Formatos</span><span class="escaleta__pregunta">¿En qué archivo viene un mapa?</span></a>
+        <a class="escaleta__fila" href="#unir"><span class="escaleta__num">05</span><span class="recurso">Taller · Unir</span><span class="escaleta__pregunta">¿Por qué sale en gris?</span></a>
+        <a class="escaleta__fila" href="#simplificar"><span class="escaleta__num">06</span><span class="recurso">Taller · Simplificar</span><span class="escaleta__pregunta">¿Cuánto pesa una costa?</span></a>
+        <a class="escaleta__fila" href="#clasificar"><span class="escaleta__num">07</span><span class="recurso">Taller · Clasificar</span><span class="escaleta__pregunta">¿Dónde corto los colores?</span></a>
+        <a class="escaleta__fila" href="#area"><span class="escaleta__num">08</span><span class="recurso">Diseño · Área</span><span class="escaleta__pregunta">¿Pesa lo mismo Teruel que Madrid?</span></a>
+        <a class="escaleta__fila" href="#referencias"><span class="escaleta__num">09</span><span class="recurso">Diseño · Referencias</span><span class="escaleta__pregunta">¿Qué estoy mirando?</span></a>
+        <a class="escaleta__fila" href="#geocodificar"><span class="escaleta__num">10</span><span class="recurso">Diseño · IA</span><span class="escaleta__pregunta">¿Dónde dice la IA que está?</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 01 · COORDENADAS ============ -->
+  <section class="estacion" id="coordenadas" data-seccion>
+    <div class="estacion__interior">
+      <header class="estacion__cabecera">
+        <div class="estacion__linea"><span class="estacion__num">01 / 10</span><span class="recurso">Base · Coordenadas</span></div>
+        <p class="estacion__pregunta">¿Dónde está exactamente?</p>
+        <h2 class="estacion__titulo" data-parada>Dos números y un signo menos</h2>
+        <div class="estacion__texto">
+          <p>Un punto en la Tierra se da con dos números. La <strong>latitud</strong> dice cuánto al norte (positivo) o al sur (negativo) del ecuador, de −90 a 90. La <strong>longitud</strong>, cuánto al este (positivo) o al oeste (negativo) del meridiano de Greenwich, de −180 a 180. Casi toda la península está al oeste de Greenwich: su longitud lleva signo menos.</p>
+          <p>Cada decimal cuenta: 0,1 grados de latitud son unos 11 km; 0,01, algo más de 1 km; 0,001, unos 110 metros. Probad los errores más comunes con el ayuntamiento de Marbella, el cuarto municipio con más viviendas turísticas.</p>
+        </div>
+      </header>
+      <div class="estacion__pieza carto">
+        <div class="carto__mapa carto__mapa--mar" data-pieza="coordenadas" data-datos="mundo">
+          <svg class="carto__svg" viewBox="-12 -46 20 12" role="img" aria-label="Mapa en el que se sitúa el punto de las coordenadas escritas"></svg>
+          <p class="carto__cargando">Cargando el mapa…</p>
+        </div>
+        <div class="carto__panel">
+          <form class="coords" data-coords>
+            <label class="coords__campo"><span>Latitud</span><input type="text" name="lat" value="36.5105" inputmode="decimal" autocomplete="off" spellcheck="false"></label>
+            <label class="coords__campo"><span>Longitud</span><input type="text" name="lon" value="-4.8851" inputmode="decimal" autocomplete="off" spellcheck="false"></label>
+            <button type="submit" class="coords__ir">Situar</button>
+          </form>
+          <div class="coords__errores" role="group" aria-label="Errores típicos">
+            <button type="button" data-ejemplo="36.5105|-4.8851">Bien</button>
+            <button type="button" data-ejemplo="-4.8851|36.5105">Al revés</button>
+            <button type="button" data-ejemplo="36.5105|4.8851">Sin el signo menos</button>
+            <button type="button" data-ejemplo="36,5105|-4,8851">Con coma decimal</button>
+            <button type="button" data-ejemplo="36° 30′ 38″ N|4° 53′ 06″ O">En grados y minutos</button>
+          </div>
+          <p class="carto__lectura" aria-live="polite" data-lectura></p>
+        </div>
+      </div>
+      <p class="estacion__fuente">Ayuntamiento de Marbella: Base Topográfica Nacional (IGN), vía CartoCiudad. Contornos: Natural Earth (dominio público).</p>
+      <div class="claves">
+        <div class="clave clave--digital">
+          <p class="clave__titulo">En digital</p>
+          <p>Las coordenadas son la base de los mapas de puntos: sucesos, comercios, incendios, colegios. En la web el lector hace zoom hasta su calle, así que un decimal de menos o un signo cambiado se nota, y mucho.</p>
+          <p class="clave__emision"><strong>Receta de IA:</strong> «Convierte estas coordenadas de grados, minutos y segundos a grados decimales y enséñame la operación de la primera». Comprobad el resultado pegándolo en Google Maps: si el punto no cae donde debe, el error está en la conversión.</p>
+        </div>
+        <div class="clave">
+          <p class="clave__titulo">Hazlo tú</p>
+          <p class="clave__herramienta">Google Maps + Datawrapper</p>
+          <ol>
+            <li>En Google Maps, clic derecho sobre el sitio: la primera línea del menú son las coordenadas (latitud, longitud). Un clic las copia.</li>
+            <li>En la hoja de cálculo, dos columnas separadas, <em>latitud</em> y <em>longitud</em>, con punto decimal.</li>
+            <li>En Datawrapper, el mapa de símbolos y el localizador aceptan esas dos columnas o buscan la dirección por vosotros.</li>
+            <li>Antes de publicar, comprobad dos o tres puntos al azar ampliando el mapa.</li>
+          </ol>
+          <p class="clave__nota"><strong>Gratis.</strong> <strong>Error típico:</strong> latitud y longitud cambiadas de columna. Si vuestro mapa de España tiene puntos en África oriental, es eso.</p>
+          <a class="clave__enlace" href="https://www.datawrapper.de/docs/how-to-create-a-symbol-map" target="_blank" rel="noopener noreferrer">Guía de Datawrapper →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 · PROYECCIONES ============ -->
+  <section class="estacion estacion--oscura" id="proyecciones" data-seccion>
+    <div class="estacion__interior">
+      <header class="estacion__cabecera">
+        <div class="estacion__linea"><span class="estacion__num">02 / 10</span><span class="recurso">Base · Proyecciones</span></div>
+        <p class="estacion__pregunta">¿Qué tamaño tiene España?</p>
+        <h2 class="estacion__titulo" data-parada>La Tierra no cabe en un papel</h2>
+        <div class="estacion__texto">
+          <p>Para pasar una esfera a un plano hay que estirarla, y cada <strong>proyección</strong> la estira de una forma. La de Mercator conserva las formas pero agranda todo lo que se aleja del ecuador. Es la de Google Maps y casi todos los mapas web, y sirve para navegar por calles, no para comparar países.</p>
+          <p>Arrastrad España hacia el norte. Es la misma silueta, con la misma superficie real; solo cambia el sitio. Después, probad la proyección Equal Earth, que conserva las áreas.</p>
+        </div>
+      </header>
+      <div class="estacion__pieza">
+        <div class="conmutador" data-para="proyecciones" role="group" aria-label="Proyección">
+          <button type="button" class="conmutador__boton" data-estado="mercator">Mercator</button>
+          <button type="button" class="conmutador__boton" data-estado="equalearth">Equal Earth (igual área)</button>
+        </div>
+        <div class="carto__mapa carto__mapa--noche" data-pieza="proyecciones" data-estado="mercator" data-datos="mundo">
+          <svg class="carto__svg proy" viewBox="0 0 800 480" role="img" aria-label="Mapa del mundo con una silueta de España que se puede arrastrar para ver cómo cambia de tamaño según la latitud"></svg>
+          <p class="carto__cargando">Cargando el mapa…</p>
+        </div>
+        <p class="carto__lectura carto__lectura--ancha" aria-live="polite" data-lectura="proyecciones">Arrastrad la silueta naranja (con el ratón o el dedo) o usad las flechas del teclado.</p>
+        <div class="proy__atajos" role="group" aria-label="Llevar España a otra latitud">
+          <button type="button" data-llevar="40|-3.7">A su sitio</button>
+          <button type="button" data-llevar="0|20">Al ecuador</button>
+          <button type="button" data-llevar="66|-40">A la latitud de Groenlandia</button>
+          <button type="button" data-llevar="72|100">Al norte de Siberia</button>
+        </div>
+      </div>
+
+      <h3 class="estacion__subtitulo" data-parada>Y dentro de España: ¿dónde ponemos Canarias?</h3>
+      <div class="estacion__texto"><p>En su sitio, Canarias queda a más de 1.000 km de la península y el mapa se llena de mar. Por eso casi todos los mapas de España la llevan en un <strong>recuadro</strong>, junto a la península. Es un truco legítimo con una condición: que el recuadro tenga un borde visible, para que nadie piense que las islas están frente a Huelva.</p></div>
+      <div class="estacion__pieza carto carto--estrecho">
+        <div>
+          <div class="conmutador" data-para="canarias" role="group" aria-label="Posición de Canarias">
+            <button type="button" class="conmutador__boton" data-estado="real">En su sitio</button>
+            <button type="button" class="conmutador__boton" data-estado="recuadro">En el recuadro</button>
+          </div>
+          <div class="carto__mapa carto__mapa--noche" data-pieza="canarias" data-estado="real" data-datos="mundo">
+            <svg class="carto__svg" viewBox="0 0 560 400" role="img" aria-label="España con Canarias en su posición real o en un recuadro junto a la península"></svg>
+          </div>
+        </div>
+        <div class="carto__panel">
+          <p>Con Canarias en su sitio, el mapa necesita mucho más alto y casi todo lo que se añade es mar. En el recuadro, todo se ve más grande, pero se pierde la distancia real.</p>
+          <p>En un mapa de coropletas, el recuadro es casi obligatorio: las provincias canarias tienen 48.356 viviendas turísticas, el 14 % de toda España. En un localizador de un suceso en Lanzarote, en cambio, mejor el mapa real.</p>
+        </div>
+      </div>
+      <p class="estacion__fuente">Contornos: Natural Earth (dominio público). Viviendas turísticas: INE, mayo de 2026.</p>
+      <div class="claves">
+        <div class="clave clave--digital">
+          <p class="clave__titulo">En digital</p>
+          <p>Los mapas web en los que se hace zoom (Google Maps, OpenStreetMap, Mapbox) usan Web Mercator, el código <code>EPSG:3857</code>. Para comparar países o comunidades, usad un mapa estático en una proyección de igual área. Los archivos del IGN suelen venir en ETRS89 (<code>EPSG:4258</code>) o en UTM huso 30 (<code>EPSG:25830</code>): si un mapa os sale diminuto o en mitad del océano, casi siempre es la proyección.</p>
+        </div>
+        <div class="clave">
+          <p class="clave__titulo">Hazlo tú</p>
+          <p class="clave__herramienta">Mapshaper · reproyectar</p>
+          <ol>
+            <li>Abrid <a href="https://mapshaper.org/" target="_blank" rel="noopener noreferrer">mapshaper.org</a> y arrastrad el archivo (GeoJSON, o el Shapefile con todos sus archivos).</li>
+            <li>Si al cargar avisa de que falta la proyección, es que falta el archivo <code>.prj</code>.</li>
+            <li>En la consola, <code>-proj wgs84</code> lo pasa a latitud y longitud, lo que piden Datawrapper y casi todas las herramientas web.</li>
+            <li>Exportad en GeoJSON o TopoJSON.</li>
+          </ol>
+          <p class="clave__nota"><strong>Gratis</strong> y sin cuenta: el archivo no sale de vuestro ordenador. <strong>Error típico:</strong> subir a Datawrapper un archivo en UTM. Datawrapper espera latitud y longitud y no lo dibuja. Para ver el efecto de Mercator en cualquier país: <a href="https://www.thetruesize.com/" target="_blank" rel="noopener noreferrer">The True Size Of</a>.</p>
+          <a class="clave__enlace" href="https://github.com/mbloch/mapshaper/wiki/Command-Reference#-proj" target="_blank" rel="noopener noreferrer">Referencia de -proj →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 · VECTOR Y RÁSTER ============ -->
+  <section class="estacion" id="vector-raster" data-seccion>
+    <div class="estacion__interior">
+      <header class="estacion__cabecera">
+        <div class="estacion__linea"><span class="estacion__num">03 / 10</span><span class="recurso">Datos · Vector y ráster</span></div>
+        <p class="estacion__pregunta">¿Líneas o píxeles?</p>
+        <h2 class="estacion__titulo" data-parada>Dos formas de guardar el mundo</h2>
+        <div class="estacion__texto">
+          <p>Los datos geográficos llegan de dos maneras. En <strong>vector</strong>, el mundo son puntos (un ayuntamiento), líneas (la costa) y polígonos (un municipio), cada uno con sus datos. En <strong>ráster</strong>, es una cuadrícula de celdas y cada celda guarda un valor: la altura, la temperatura, la lluvia.</p>
+          <p>La misma Costa del Sol, de las dos formas. Acercaos: el vector sigue nítido; el ráster se convierte en cuadros, porque no sabe nada por debajo del tamaño de su celda.</p>
+        </div>
+      </header>
+      <div class="estacion__pieza">
+        <div class="conmutador" data-para="vectorraster" role="group" aria-label="Tipo de dato">
+          <button type="button" class="conmutador__boton" data-estado="vector">Vector: municipios, costa y ayuntamientos</button>
+          <button type="button" class="conmutador__boton" data-estado="raster">Ráster: relieve</button>
+        </div>
+        <div class="carto__mapa carto__mapa--mar vr" data-pieza="vectorraster" data-estado="vector" data-datos="costa">
+          <canvas class="vr__raster" width="640" height="400" aria-hidden="true"></canvas>
+          <svg class="carto__svg vr__vector" viewBox="0 0 640 400" role="img" aria-label="Provincia de Málaga en vector (municipios, costa y ayuntamientos) o en ráster (altura del terreno en celdas)"></svg>
+          <p class="carto__cargando">Cargando el mapa…</p>
+        </div>
+        <div class="deslizadores">
+          <label class="rango"><span class="rango__etiqueta">Acercar sobre Marbella</span><input type="range" min="1" max="10" step="0.1" value="1" data-zoom></label>
+          <label class="rango" data-solo="raster"><span class="rango__etiqueta">Tamaño de la celda</span><input type="range" min="0" max="4" step="1" value="0" data-celda></label>
+        </div>
+        <p class="carto__lectura carto__lectura--ancha" aria-live="polite" data-lectura="vectorraster"></p>
+      </div>
+      <p class="estacion__fuente">Municipios y costa: IGN, vía es-atlas. Ayuntamientos: Base Topográfica Nacional (IGN). Relieve: AWS Terrain Tiles (modelos de elevación de SRTM y otras fuentes).</p>
+      <div class="claves">
+        <div class="clave clave--digital">
+          <p class="clave__titulo">En digital</p>
+          <p>Los mapas base de las webs se sirven en teselas, que pueden ser ráster (imágenes) o vectoriales (geometrías que el navegador pinta). Las vectoriales pesan menos, se ven nítidas en pantallas de alta resolución y permiten cambiar colores y etiquetas. Los datos que superponéis (vuestros municipios, vuestros puntos) casi siempre van en vector.</p>
+        </div>
+        <div class="clave">
+          <p class="clave__titulo">Hazlo tú</p>
+          <p class="clave__herramienta">QGIS</p>
+          <ol>
+            <li>Instalad <a href="https://qgis.org/" target="_blank" rel="noopener noreferrer">QGIS</a>: gratuito y de código abierto, para Windows, Mac y Linux.</li>
+            <li><em>Capa › Añadir capa › Vectorial</em> para GeoJSON o Shapefile; <em>Ráster</em> para un GeoTIFF, por ejemplo el modelo digital del terreno del <a href="https://centrodedescargas.cnig.es/" target="_blank" rel="noopener noreferrer">CNIG</a>.</li>
+            <li>Ponedlas una encima de otra: el ráster debajo y el vector encima.</li>
+            <li>Exportad el vector en GeoJSON para Datawrapper; el ráster, como imagen.</li>
+          </ol>
+          <p class="clave__nota"><strong>Gratis.</strong> Es la herramienta más potente de la ruta, y la que más cuesta aprender: empezad solo por abrir y mirar. <strong>Error típico:</strong> mezclar capas en proyecciones distintas (estación 02). QGIS las alinea al vuelo, pero al exportar hay que elegir una.</p>
+          <a class="clave__enlace" href="https://docs.qgis.org/latest/es/docs/training_manual/" target="_blank" rel="noopener noreferrer">Manual de formación de QGIS →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 · FORMATOS ============ -->
+  <section class="estacion" id="formatos" data-seccion>
+    <div class="estacion__interior">
+      <header class="estacion__cabecera">
+        <div class="estacion__linea"><span class="estacion__num">04 / 10</span><span class="recurso">Datos · Formatos</span></div>
+        <p class="estacion__pregunta">¿En qué archivo viene un mapa?</p>
+        <h2 class="estacion__titulo" data-parada>Un mapa también es un texto</h2>
+        <div class="estacion__texto">
+          <p>El formato más cómodo para la web es <strong>GeoJSON</strong>: un texto que cualquiera puede abrir y leer. Este tiene los tres municipios con más viviendas turísticas. Cambiad una cifra, borrad una coma o añadid un municipio, y mirad qué pasa en el mapa.</p>
+          <p>Una trampa: en GeoJSON va <strong>primero la longitud y después la latitud</strong>, justo al revés de como las copia Google Maps.</p>
+        </div>
+      </header>
+      <div class="estacion__pieza carto">
+        <div class="geojson">
+          <label class="geojson__etiqueta" for="geojson-texto">puntos.geojson</label>
+          <textarea id="geojson-texto" class="geojson__texto" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22"></textarea>
+          <div class="geojson__botones">
+            <button type="button" data-geojson="restaurar">Restaurar</button>
+            <button type="button" data-geojson="girar">Ponerlo como Google Maps: [latitud, longitud]</button>
+          </div>
+        </div>
+        <div>
+          <div class="carto__mapa carto__mapa--mar" data-pieza="geojson" data-datos="mundo">
+            <svg class="carto__svg" viewBox="0 0 400 330" role="img" aria-label="Mapa de España con los puntos que describe el GeoJSON"></svg>
+          </div>
+          <p class="carto__lectura" aria-live="polite" data-lectura="geojson"></p>
+        </div>
+      </div>
+
+      <h3 class="estacion__subtitulo">El semáforo de los formatos</h3>
+      <div class="formatos-luz">
+        <div class="formatos-luz__fila formatos-luz__fila--verde"><p class="formatos-luz__nombre">GeoJSON y TopoJSON</p><p>Un solo archivo de texto. Datawrapper, Flourish, QGIS y Mapshaper los abren. TopoJSON pesa menos porque guarda una sola vez cada frontera compartida.</p></div>
+        <div class="formatos-luz__fila formatos-luz__fila--ambar"><p class="formatos-luz__nombre">Shapefile</p><p>El clásico de los organismos públicos. No es un archivo, son varios con el mismo nombre (<code>.shp</code>, <code>.shx</code>, <code>.dbf</code>, <code>.prj</code>…) y hay que moverlos juntos, mejor en un .zip.</p></div>
+        <div class="formatos-luz__fila formatos-luz__fila--ambar"><p class="formatos-luz__nombre">KML / KMZ</p><p>El de Google Earth y Google My Maps. Se convierte sin problema con Mapshaper o QGIS.</p></div>
+        <div class="formatos-luz__fila formatos-luz__fila--ambar"><p class="formatos-luz__nombre">CSV con latitud y longitud</p><p>Sirve para puntos, no para polígonos. Cuidado con la coma decimal y con el orden de las columnas.</p></div>
+        <div class="formatos-luz__fila formatos-luz__fila--rojo"><p class="formatos-luz__nombre">PDF o imagen</p><p>Un mapa dibujado, no un dato. Hay que redibujarlo (georreferenciar) en QGIS, y es trabajo de horas. Antes, pedid el archivo original a la fuente.</p></div>
+      </div>
+
+      <h3 class="estacion__subtitulo">Dónde buscar contornos</h3>
+      <ul class="fuentes-geo">
+        <li><a href="https://centrodedescargas.cnig.es/" target="_blank" rel="noopener noreferrer">Centro de Descargas del CNIG</a> (IGN): límites municipales, provinciales y autonómicos oficiales, modelos del terreno, ortofotos.</li>
+        <li><a href="https://ec.europa.eu/eurostat/web/gisco/geodata" target="_blank" rel="noopener noreferrer">GISCO de Eurostat</a>: países, regiones NUTS y municipios de toda Europa, con los mismos códigos que las estadísticas europeas.</li>
+        <li><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>: países, costas, ríos y ciudades del mundo, de dominio público.</li>
+        <li><a href="https://github.com/martgnz/es-atlas" target="_blank" rel="noopener noreferrer">es-atlas</a>: los límites del IGN ya convertidos a TopoJSON, con el código INE de cada municipio. Es el que usa esta ruta.</li>
+      </ul>
+      <p class="estacion__fuente">Coordenadas de los ayuntamientos: Base Topográfica Nacional (IGN), vía CartoCiudad. Viviendas turísticas: INE, mayo de 2026.</p>
+      <div class="claves">
+        <div class="clave clave--digital">
+          <p class="clave__titulo">En digital</p>
+          <p>Los gráficos de las webs se construyen con estos archivos: Datawrapper y Flourish aceptan GeoJSON y TopoJSON para subir mapas propios (un barrio, una comarca, una zona quemada) cuando no tienen el que necesitáis.</p>
+          <p class="clave__emision"><strong>Receta de IA:</strong> «Convierte este CSV con columnas municipio, latitud y longitud en un GeoJSON de puntos». Después comprobad dos cosas: que hay tantos puntos como filas y que cada coordenada va en el orden [longitud, latitud].</p>
+        </div>
+        <div class="clave">
+          <p class="clave__titulo">Hazlo tú</p>
+          <p class="clave__herramienta">geojson.io + Mapshaper</p>
+          <ol>
+            <li>En <a href="https://geojson.io/" target="_blank" rel="noopener noreferrer">geojson.io</a>, dibujad puntos, líneas o polígonos sobre el mapa: el GeoJSON aparece a la derecha.</li>
+            <li>Para convertir un Shapefile o un KML, arrastradlo a <a href="https://mapshaper.org/" target="_blank" rel="noopener noreferrer">mapshaper.org</a>.</li>
+            <li><em>Export</em> › GeoJSON o TopoJSON.</li>
+            <li>Abrid el resultado en geojson.io para comprobar que cae donde debe.</li>
+          </ol>
+          <p class="clave__nota"><strong>Gratis</strong> y sin cuenta. <strong>Error típico:</strong> subir solo el <code>.shp</code> de un Shapefile. Sin el <code>.dbf</code> no hay datos y sin el <code>.prj</code> no hay proyección.</p>
+          <a class="clave__enlace" href="https://github.com/mbloch/mapshaper/wiki/Introduction-to-the-Command-Line-Tool" target="_blank" rel="noopener noreferrer">Introducción a Mapshaper →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 · UNIR ============ -->
+  <section class="estacion estacion--oscura" id="unir" data-seccion>
+    <div class="estacion__interior">
+      <header class="estacion__cabecera">
+        <div class="estacion__linea"><span class="estacion__num">05 / 10</span><span class="recurso">Taller · Unir por código</span></div>
+        <p class="estacion__pregunta">¿Por qué sale en gris?</p>
+        <h2 class="estacion__titulo" data-parada>El cero que borra media España</h2>
+        <div class="estacion__texto">
+          <p>Un mapa de coropletas tiene dos partes: los polígonos (el mapa del IGN) y la tabla de datos (el INE). Hay que <strong>unirlas</strong> por una columna que esté en las dos. Probad las tres formas: el mapa está calculado de verdad, municipio a municipio.</p>
+        </div>
+      </header>
+      <div class="estacion__pieza">
+        <div class="conmutador" data-para="unir" role="group" aria-label="Forma de unir los datos al mapa">
+          <button type="button" class="conmutador__boton" data-estado="nombre">Por nombre</button>
+          <button type="button" class="conmutador__boton" data-estado="numero">Por código, leído como número</button>
+          <button type="button" class="conmutador__boton" data-estado="texto">Por código, como texto</button>
+        </div>
+        <div class="unir">
+          <div class="carto__mapa carto__mapa--noche unir__mapa" data-pieza="unir" data-estado="nombre" data-datos="municipios">
+            <canvas class="unir__lienzo" width="640" height="520" role="img" aria-label="Mapa de los municipios de España coloreados por el porcentaje de viviendas turísticas; en gris, los que no se han podido unir a los datos"></canvas>
+            <p class="carto__cargando">Cargando 8.213 municipios…</p>
+            <p class="carto__info" hidden></p>
+          </div>
+          <div class="unir__panel">
+            <p class="unir__cuenta"><span data-unidos>—</span><small>municipios del mapa con dato</small></p>
+            <p class="unir__gris"><span data-grises>—</span> en gris</p>
+            <p class="carto__lectura" aria-live="polite" data-lectura="unir"></p>
+            <ul class="carto__leyenda" data-leyenda="unir"></ul>
+          </div>
+        </div>
+      </div>
+      <p class="estacion__fuente">Polígonos: IGN, vía es-atlas (8.213, incluidos 82 territorios compartidos que no son municipio). Datos: INE, viviendas turísticas por municipio, mayo de 2026, tablas 39363 y 39366.</p>
+      <div class="claves">
+        <div class="clave clave--digital">
+          <p class="clave__titulo">En digital</p>
+          <p>Un municipio en gris en un mapa interactivo es una pregunta que el lector os va a hacer: «¿y mi pueblo?». Antes de publicar, contad cuántos no cruzan y por qué. Si alguno no tiene dato de verdad (como los territorios compartidos), decidlo en la leyenda o en una nota.</p>
+          <p class="clave__emision"><strong>Receta de IA:</strong> pedidle la fórmula para recuperar el cero, no que os reescriba la tabla. En Google Sheets: <code>=TEXTO(A2;"00000")</code>.</p>
+        </div>
+        <div class="clave">
+          <p class="clave__titulo">Hazlo tú</p>
+          <p class="clave__herramienta">Datawrapper · Mapshaper</p>
+          <ol>
+            <li>Bajad los datos con el código INE completo, de cinco cifras: dos de provincia y tres de municipio.</li>
+            <li>Si los abrís en Excel, importad esa columna como <em>texto</em>. Si no, <code>08019</code> se convierte en <code>8019</code>.</li>
+            <li>En Datawrapper, elegid el mapa base de municipios y unid por la columna de códigos. Mirad el aviso de filas que no cruzan.</li>
+            <li>Con Mapshaper: <code>-join datos.csv keys=id,cod_ine string-fields=cod_ine unmatched</code>. La consola dice cuántos registros se han quedado sin dato.</li>
+          </ol>
+          <p class="clave__nota"><strong>Gratis.</strong> <strong>Error típico:</strong> unir por nombre. El INE escribe «Ejido, El» y el mapa «El Ejido», y además hay acentos, nombres en dos lenguas y municipios que se llaman igual. Y si el mapa es de otro año, las fusiones de municipios también salen en gris.</p>
+          <a class="clave__enlace" href="https://mapshaper.org/docs/formats/csv.html" target="_blank" rel="noopener noreferrer">Mapshaper: códigos como texto →</a>
+        </div>
+      </div>
+      <p class="estacion__precedente">En la clase 4 lo hicisteis con 52 provincias: «se cruza por código, no por nombre».</p>
+    </div>
+  </section>
+
+  <!-- ============ 06 · SIMPLIFICAR ============ -->
+  <section class="estacion" id="simplificar" data-seccion>
+    <div class="estacion__interior">
+      <header class="estacion__cabecera">
+        <div class="estacion__linea"><span class="estacion__num">06 / 10</span><span class="recurso">Taller · Simplificar</span></div>
+        <p class="estacion__pregunta">¿Cuánto pesa una costa?</p>
+        <h2 class="estacion__titulo" data-parada>Las Rías Baixas, a dieta</h2>
+        <div class="estacion__texto">
+          <p>Los contornos oficiales del IGN están hechos para medir, no para una pantalla de móvil. Los doce municipios de la ría de Arousa y la de Pontevedra, de O Grove a Poio, tienen 16.630 puntos y pesan 454 KB. Sanxenxo es el municipio gallego con más viviendas turísticas: 1.385.</p>
+          <p><strong>Simplificar</strong> es quitar puntos que no se ven. Moved el deslizador y comparad las dos formas de hacerlo: con topología (la herramienta sabe qué fronteras comparten los municipios) o cada municipio por su cuenta.</p>
+        </div>
+      </header>
+      <div class="estacion__pieza carto">
+        <div>
+          <div class="conmutador" data-para="simplificar" role="group" aria-label="Forma de simplificar">
+            <button type="button" class="conmutador__boton" data-estado="con">Con topología</button>
+            <button type="button" class="conmutador__boton" data-estado="sin">Cada municipio por su cuenta</button>
+          </div>
+          <div class="carto__mapa carto__mapa--mar" data-pieza="simplificar" data-estado="con" data-datos="rias">
+            <svg class="carto__svg simp" viewBox="0 0 560 520" role="img" aria-label="Municipios de las rías de Arousa y Pontevedra con distintos niveles de simplificación"></svg>
+            <p class="carto__cargando">Cargando 16.630 puntos…</p>
+          </div>
+        </div>
+        <div class="carto__panel">
+          <label class="rango"><span class="rango__etiqueta">Puntos que se quedan: <strong data-nivel>100 %</strong></span><input type="range" min="0" max="5" step="1" value="0" data-simp aria-valuetext="100 %"></label>
+          <div class="simp__cifras">
+            <p><span data-kb>454</span><small>KB</small></p>
+            <p><span data-puntos>16.630</span><small>puntos</small></p>
+          </div>
+          <p class="carto__lectura" aria-live="polite" data-lectura="simplificar"></p>
+        </div>
+      </div>
+      <p class="estacion__fuente">Contornos municipales a resolución completa: IGN, vía CartoCiudad. Simplificados con Mapshaper (método Visvalingam). Peso: el GeoJSON resultante con seis decimales.</p>
+      <div class="claves">
+        <div class="clave clave--digital">
+          <p class="clave__titulo">En digital</p>
+          <p>El peso del mapa es tiempo de espera, y en un móvil con datos se nota. Para un mapa de 600 píxeles de ancho basta con quedarse entre el 3 y el 10 % de los puntos: en pantalla no hay diferencia, y el archivo pesa treinta veces menos.</p>
+        </div>
+        <div class="clave">
+          <p class="clave__titulo">Hazlo tú</p>
+          <p class="clave__herramienta">Mapshaper · Simplify</p>
+          <ol>
+            <li>Arrastrad el archivo a <a href="https://mapshaper.org/" target="_blank" rel="noopener noreferrer">mapshaper.org</a> (todos los municipios en un mismo archivo, para conservar la topología).</li>
+            <li><em>Simplify</em>: marcad <em>prevent shape removal</em> para que no desaparezcan las islas pequeñas.</li>
+            <li>Moved el deslizador y acercaos a la costa más complicada.</li>
+            <li><em>Export</em> en TopoJSON. Con comandos: <code>-simplify 5% keep-shapes</code>.</li>
+          </ol>
+          <p class="clave__nota"><strong>Gratis</strong> y sin subir el archivo a ningún sitio. <strong>Error típico:</strong> simplificar cada municipio por separado o con una herramienta que no conoce a los vecinos. Aparecen huecos y solapes en las fronteras, y alguno puede llegar a desaparecer.</p>
+          <a class="clave__enlace" href="https://github.com/mbloch/mapshaper/wiki/Command-Reference#-simplify" target="_blank" rel="noopener noreferrer">Referencia de -simplify →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 · CLASIFICAR ============ -->
+  <section class="estacion" id="clasificar" data-seccion>
+    <div class="estacion__interior">
+      <header class="estacion__cabecera">
+        <div class="estacion__linea"><span class="estacion__num">07 / 10</span><span class="recurso">Taller · Clasificar</span></div>
+        <p class="estacion__pregunta">¿Dónde corto los colores?</p>
+        <h2 class="estacion__titulo" data-parada>El mismo dato, cuatro mapas distintos</h2>
+        <div class="estacion__texto">
+          <p>En la clase 4 cortasteis las 52 provincias en tramos de color. Con los 542 municipios de la Comunitat Valenciana el problema crece: 86 no tienen ninguna vivienda turística, la mayoría tiene muy pocas y unos pocos de la costa de Alicante tienen muchísimas. Calp es el máximo: el 11,25 % de sus viviendas son turísticas.</p>
+          <p>Aquí aparece un método nuevo, los <strong>cortes naturales</strong> (Jenks), que busca los saltos de la propia distribución. Probad también a cambiar el número de clases.</p>
+        </div>
+      </header>
+      <div class="estacion__pieza">
+        <div class="conmutador" data-para="clasificar" role="group" aria-label="Método de clasificación">
+          <button type="button" class="conmutador__boton" data-estado="iguales">Intervalos iguales</button>
+          <button type="button" class="conmutador__boton" data-estado="cuantiles">Cuantiles</button>
+          <button type="button" class="conmutador__boton" data-estado="jenks">Cortes naturales (Jenks)</button>
+          <button type="button" class="conmutador__boton" data-estado="redondos">Cortes redondos</button>
+        </div>
+        <div class="clasif">
+          <div class="carto__mapa carto__mapa--mar clasif__mapa" data-pieza="clasificar" data-estado="jenks" data-datos="valencia">
+            <svg class="carto__svg" viewBox="0 0 420 600" role="img" aria-label="Municipios de la Comunitat Valenciana coloreados por el porcentaje de viviendas turísticas según el método de clasificación elegido"></svg>
+            <p class="carto__cargando">Cargando el mapa…</p>
+            <p class="carto__info" hidden></p>
+          </div>
+          <div class="carto__panel">
+            <label class="rango"><span class="rango__etiqueta">Número de clases: <strong data-nclases>5</strong></span><input type="range" min="3" max="9" step="1" value="5" data-clases></label>
+            <label class="casilla"><input type="checkbox" data-pequenos> Dejar fuera los municipios con menos de 500 viviendas</label>
+            <svg class="clasif__histo" viewBox="0 0 360 150" role="img" aria-label="Histograma del porcentaje de viviendas turísticas con los cortes de cada clase"></svg>
+            <ul class="carto__leyenda" data-leyenda="clasificar"></ul>
+            <p class="carto__lectura" aria-live="polite" data-lectura="clasificar"></p>
+          </div>
+        </div>
+      </div>
+      <p class="estacion__fuente">INE, porcentaje de viviendas turísticas sobre el total de viviendas, por municipio, mayo de 2026 (tabla 39366). Las viviendas totales de cada municipio se calculan a partir de ese porcentaje. Polígonos: IGN, vía es-atlas.</p>
+      <div class="claves">
+        <div class="clave clave--digital">
+          <p class="clave__titulo">En digital</p>
+          <p>Si el mapa es interactivo, la leyenda manda: con datos al pasar el ratón, el lector comprobará si «su» municipio está bien pintado. Elegid cortes que se puedan leer (2 %, 5 %, 10 %) antes que cortes exactos (2,37 %) y decid en una nota qué hacéis con los municipios muy pequeños.</p>
+        </div>
+        <div class="clave">
+          <p class="clave__titulo">Hazlo tú</p>
+          <p class="clave__herramienta">Datawrapper · coropletas</p>
+          <ol>
+            <li>En <em>Refine › Colors</em>, cambiad la escala de continua a <em>steps</em> (por pasos).</li>
+            <li>Elegid el método: lineal, cuantiles, <em>rounded</em>, <em>natural breaks</em> o a mano (<em>custom</em>).</li>
+            <li>Probad entre 4 y 7 pasos y mirad el histograma que enseña Datawrapper bajo la leyenda.</li>
+            <li>Un truco de la casa: partid de los cortes naturales y redondeadlos a mano.</li>
+          </ol>
+          <p class="clave__nota"><strong>Gratis.</strong> <strong>Error típico:</strong> dejar que un pueblo de 27 viviendas decida la escala de toda la comunidad. En porcentajes, los municipios pequeños dan extremos por pura casualidad.</p>
+          <a class="clave__enlace" href="https://www.datawrapper.de/docs/how-to-customize-stepped-color-scales" target="_blank" rel="noopener noreferrer">Guía de Datawrapper →</a>
+        </div>
+      </div>
+      <p class="estacion__precedente"><a href="../clase4/#mapas">En la clase 4</a>: la misma pregunta con las 52 provincias, sin mapa.</p>
+    </div>
+  </section>
+
+  <!-- ============ 08 · EL ÁREA ENGAÑA ============ -->
+  <section class="estacion estacion--oscura" id="area" data-seccion>
+    <div class="estacion__interior">
+      <header class="estacion__cabecera">
+        <div class="estacion__linea"><span class="estacion__num">08 / 10</span><span class="recurso">Diseño · Área</span></div>
+        <p class="estacion__pregunta">¿Pesa lo mismo Teruel que Madrid?</p>
+        <h2 class="estacion__titulo" data-parada>Teruel ocupa casi el doble que Madrid y tiene 18 veces menos</h2>
+        <div class="estacion__texto">
+          <p>En un mapa de coropletas, lo que más se ve es lo más grande, y en España lo más grande suele ser lo menos poblado. Con cifras absolutas el problema se multiplica: el color dice «mucho» y el ojo suma la superficie. Teruel tiene 760 viviendas turísticas; Madrid, 13.431.</p>
+          <p>Tres soluciones para el mismo dato: el mapa de coropletas (que aquí está mal usado), los <strong>símbolos proporcionales</strong> y el <strong>cartograma</strong>, que renuncia a la forma del territorio para que el tamaño sea el dato.</p>
+        </div>
+      </header>
+      <div class="estacion__pieza">
+        <div class="conmutador" data-para="area" role="group" aria-label="Tipo de mapa">
+          <button type="button" class="conmutador__boton" data-estado="coropletas">Coropletas (mal usado)</button>
+          <button type="button" class="conmutador__boton" data-estado="simbolos">Símbolos proporcionales</button>
+          <button type="button" class="conmutador__boton" data-estado="dorling">Cartograma de círculos</button>
+        </div>
+        <div class="carto__mapa carto__mapa--noche area" data-pieza="area" data-estado="coropletas" data-datos="provincias">
+          <svg class="carto__svg" viewBox="0 0 640 520" role="img" aria-label="Viviendas turísticas por provincia en tres tipos de mapa"></svg>
+          <p class="carto__cargando">Cargando el mapa…</p>
+          <p class="carto__info" hidden></p>
+        </div>
+        <p class="carto__lectura carto__lectura--ancha" aria-live="polite" data-lectura="area"></p>
+      </div>
+      <p class="estacion__fuente">INE, viviendas turísticas por provincia, mayo de 2026. Polígonos: IGN, vía es-atlas. Cartograma de Dorling calculado con d3-force: cada círculo parte del centro de su provincia y se aparta lo justo para no pisar a los demás.</p>
+      <div class="claves">
+        <div class="clave clave--digital">
+          <p class="clave__titulo">En digital</p>
+          <p>Los cartogramas son habituales en las noches electorales de los medios digitales (hexágonos o círculos por circunscripción), porque cada escaño pesa lo mismo esté donde esté. Necesitan una explicación breve y nombres o siglas en los círculos grandes: sin forma, el lector se orienta peor.</p>
+        </div>
+        <div class="clave">
+          <p class="clave__titulo">Hazlo tú</p>
+          <p class="clave__herramienta">Datawrapper · Mapa de símbolos</p>
+          <ol>
+            <li><em>Nuevo mapa › Mapa de símbolos</em> y el mapa base de provincias.</li>
+            <li>Unid por el código de provincia, de dos cifras y como texto (estación 05).</li>
+            <li>El tamaño del círculo para el número absoluto; el color, si lo usáis, para una tasa.</li>
+            <li>Revisad que los círculos grandes no tapen a los pequeños.</li>
+          </ol>
+          <p class="clave__nota"><strong>Gratis.</strong> El cartograma de círculos de esta pieza no tiene plantilla en Datawrapper: hace falta programar (d3 en JavaScript o el paquete <code>cartogram</code> de R). <strong>Error típico:</strong> que el radio del círculo, y no su área, sea proporcional al dato. Un círculo con el doble de radio parece cuatro veces mayor.</p>
+          <a class="clave__enlace" href="https://www.datawrapper.de/docs/how-to-create-a-symbol-map" target="_blank" rel="noopener noreferrer">Guía de Datawrapper →</a>
+        </div>
+      </div>
+      <p class="estacion__precedente"><a href="../narrativas/#mapas">En la ruta de narrativas</a>: absoluto y por habitante con las alertas ES-Alert.</p>
+    </div>
+  </section>
+
+  <!-- ============ 09 · REFERENCIAS ============ -->
+  <section class="estacion" id="referencias" data-seccion>
+    <div class="estacion__interior">
+      <header class="estacion__cabecera">
+        <div class="estacion__linea"><span class="estacion__num">09 / 10</span><span class="recurso">Diseño · Referencias</span></div>
+        <p class="estacion__pregunta">¿Qué estoy mirando?</p>
+        <h2 class="estacion__titulo" data-parada>Lo que sobra y lo que falta en un mapa</h2>
+        <div class="estacion__texto">
+          <p>Un mapa de datos sin referencias es una mancha de colores. Con todas, es una guía de carreteras. Encended y apagad capas hasta que se entienda a la primera, con una regla: el dato, arriba y en color; la referencia, abajo y en gris.</p>
+        </div>
+      </header>
+      <div class="estacion__pieza ref">
+        <div class="ref__preajustes" role="group" aria-label="Combinaciones de capas">
+          <button type="button" data-preajuste="nada">Sin nada</button>
+          <button type="button" data-preajuste="todo">Todo encendido</button>
+          <button type="button" data-preajuste="web">Para la web</button>
+          <button type="button" data-preajuste="movil">Para el móvil</button>
+        </div>
+        <div class="ref__cuerpo">
+          <div class="carto__mapa ref__mapa" data-pieza="referencias" data-datos="costa">
+            <svg class="carto__svg" viewBox="0 0 640 400" role="img" aria-label="Porcentaje de viviendas turísticas en los municipios de Málaga, con capas de referencia que se pueden encender y apagar"></svg>
+            <p class="carto__cargando">Cargando el mapa…</p>
+          </div>
+          <fieldset class="ref__capas">
+            <legend>Capas</legend>
+            <label><input type="checkbox" data-capa="mar" checked> Mar</label>
+            <label><input type="checkbox" data-capa="vecinos" checked> Provincias vecinas</label>
+            <label><input type="checkbox" data-capa="limites" checked> Límites municipales</label>
+            <label><input type="checkbox" data-capa="nombres"> Nombres de los 103 municipios</label>
+            <label><input type="checkbox" data-capa="ciudades" checked> Ciudades de referencia</label>
+            <label><input type="checkbox" data-capa="escala" checked> Escala</label>
+            <label><input type="checkbox" data-capa="situacion" checked> Mapa de situación</label>
+            <label><input type="checkbox" data-capa="leyenda" checked> Leyenda</label>
+          </fieldset>
+        </div>
+        <p class="carto__lectura carto__lectura--ancha" aria-live="polite" data-lectura="referencias"></p>
+      </div>
+      <p class="estacion__fuente">INE, porcentaje de viviendas turísticas por municipio, mayo de 2026. Polígonos: IGN, vía es-atlas. Ayuntamientos: Base Topográfica Nacional (IGN).</p>
+      <div class="claves">
+        <div class="clave clave--digital">
+          <p class="clave__titulo">En digital</p>
+          <p>Diseñad primero para el móvil: unos 360 píxeles de ancho. Caben tres o cuatro nombres, no veinte. Lo demás, al tocar o al pasar el ratón. Y el título dice la conclusión («La costa occidental, la más turística»), no el tema («Viviendas turísticas en Málaga»).</p>
+          <p class="clave__emision"><strong>Y en la emisión:</strong> lo mismo, a pantalla completa. Tres nombres grandes y tres segundos por mapa.</p>
+        </div>
+        <div class="clave">
+          <p class="clave__titulo">Hazlo tú</p>
+          <p class="clave__herramienta">Datawrapper · anotaciones</p>
+          <ol>
+            <li>En el mapa de coropletas, <em>Annotate</em> permite añadir marcadores y textos sobre el mapa: usadlos para las ciudades de referencia.</li>
+            <li>Encended solo las etiquetas que el lector necesita para orientarse.</li>
+            <li>El localizador de Datawrapper trae escala y mapa de situación.</li>
+            <li>Mirad la vista previa en móvil (el icono del teléfono) antes de publicar.</li>
+          </ol>
+          <p class="clave__nota"><strong>Gratis.</strong> Para un control total del diseño, QGIS tiene el <em>diseñador de impresión</em>, con escala, norte y leyenda. <strong>Error típico:</strong> nombres del mismo tamaño y color que el dato, compitiendo con él.</p>
+          <a class="clave__enlace" href="https://www.datawrapper.de/docs/customizing-your-choropleth-map" target="_blank" rel="noopener noreferrer">Guía de Datawrapper →</a>
+        </div>
+      </div>
+      <p class="estacion__precedente"><a href="../narrativas/#localizadores">En la ruta de narrativas</a>: el localizador, el mapa que solo lleva referencias.</p>
+    </div>
+  </section>
+
+  <!-- ============ 10 · GEOCODIFICAR CON IA ============ -->
+  <section class="estacion estacion--oscura" id="geocodificar" data-seccion>
+    <div class="estacion__interior">
+      <header class="estacion__cabecera">
+        <div class="estacion__linea"><span class="estacion__num">10 / 10</span><span class="recurso">Diseño · IA</span></div>
+        <p class="estacion__pregunta">¿Dónde dice la IA que está?</p>
+        <h2 class="estacion__titulo" data-parada>Le pedimos a una IA 22 coordenadas</h2>
+        <div class="estacion__texto">
+          <p><strong>Geocodificar</strong> es convertir un nombre o una dirección en coordenadas. Es tentador pedírselo a un chatbot. Lo hemos probado: el modelo que ha construido esta ruta escribió de memoria, sin buscar, las coordenadas de 22 municipios turísticos. Elegimos algunos fáciles, otros con trampa (Oliva y La Oliva) y otros diminutos. Las hemos comparado con el ayuntamiento de cada uno según el IGN.</p>
+        </div>
+      </header>
+      <div class="estacion__pieza">
+        <div class="ia-resumen" data-ia-resumen></div>
+        <div class="ia-rejilla" data-pieza="ia" data-datos="ia" role="list" aria-label="Cada municipio con el punto de la IA y el del IGN"></div>
+        <div class="ia-leyenda" aria-hidden="true"><span class="ia-leyenda__ign">Ayuntamiento según el IGN</span><span class="ia-leyenda__ia">Punto de la IA</span><span class="ia-leyenda__mun">Término municipal</span></div>
+        <details class="ia-prompt">
+          <summary>Cómo se hizo la prueba</summary>
+          <div data-ia-prompt></div>
+        </details>
+      </div>
+      <p class="estacion__fuente">Referencia: ayuntamiento de cada municipio en la Base Topográfica Nacional y término municipal, ambos del IGN, vía CartoCiudad. Viviendas turísticas: INE, mayo de 2026.</p>
+      <div class="claves">
+        <div class="clave clave--digital">
+          <p class="clave__titulo">En digital</p>
+          <p>Un mapa de puntos en la web invita a hacer zoom: si un punto cae en el mar o en el pueblo de al lado, alguien lo verá. Geocodificad siempre con una herramienta que diga de dónde saca cada coordenada, y revisad a mano los que tengan nombres repetidos.</p>
+        </div>
+        <div class="clave">
+          <p class="clave__titulo">Hazlo tú</p>
+          <p class="clave__herramienta">CartoCiudad (IGN) · QGIS</p>
+          <ol>
+            <li>Para pocas direcciones, el buscador de <a href="https://www.cartociudad.es/" target="_blank" rel="noopener noreferrer">CartoCiudad</a>, el geocodificador oficial del IGN, o <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener noreferrer">Nominatim</a> (OpenStreetMap).</li>
+            <li>Para muchas, pedidle a la IA un <strong>script</strong> que llame a uno de esos servicios. Así cada coordenada tiene una fuente.</li>
+            <li>Comprobad que cada punto cae en su municipio. En QGIS: <em>Vectorial › Herramientas de gestión de datos › Unir atributos por localización</em>.</li>
+            <li>Revisad a mano los que caigan fuera o tengan nombres repetidos.</li>
+          </ol>
+          <p class="clave__nota"><strong>Gratis.</strong> <strong>La lección:</strong> a la IA, pedidle el método, no el dato. Sus coordenadas pueden parecer buenas y no tienen fuente. Y a veces se equivoca donde menos se espera: al preparar esta prueba, dos de los 22 códigos INE que escribió de memoria eran de otro municipio (La Oliva y Mogán).</p>
+          <a class="clave__enlace" href="https://docs.qgis.org/latest/es/docs/user_manual/processing_algs/qgis/vectorgeneral.html" target="_blank" rel="noopener noreferrer">Manual de QGIS →</a>
+        </div>
+      </div>
+      <p class="estacion__precedente"><a href="../clase4/#ia">En la clase 4</a>: «que la IA limpie, pero que lo cuente».</p>
+    </div>
+  </section>
+
+  <!-- ============ CIERRE ============ -->
+  <section class="bloque bloque--oscuro" id="cierre" data-seccion data-tono="oscuro">
+    <div class="bloque__interior">
+      <p class="bloque__etiqueta">Cierre</p>
+      <h2 class="bloque__titulo aparece" data-parada>Vuestro turno</h2>
+      <div class="turno aparece">
+        <p class="turno__titulo">El mapa de vuestra provincia, en tres pasos</p>
+        <ol>
+          <li><strong>Unid.</strong> Descargad del INE el porcentaje de viviendas turísticas por municipio (tabla 39366), quedaos con vuestra provincia y unidla al mapa de municipios de Datawrapper por código. ¿Cuántos no cruzan, y por qué?</li>
+          <li><strong>Clasificad.</strong> Probad cortes naturales y cortes redondos. Quedaos con el que mejor se lea y explicad en una frase qué hacéis con los municipios pequeños.</li>
+          <li><strong>Referenciad.</strong> Tres ciudades de referencia, un título que diga la conclusión y la vista previa en el móvil.</li>
+        </ol>
+      </div>
+
+      <div class="resumen-tabla__scroll aparece">
+        <table class="resumen-tabla">
+          <thead><tr><th scope="col">Problema</th><th scope="col">Solución</th><th scope="col">Herramienta gratuita</th></tr></thead>
+          <tbody>
+            <tr><td>El punto cae en el mar</td><td>Latitud primero (en GeoJSON, longitud primero), punto decimal y signo menos al oeste de Greenwich</td><td>Google Maps, Datawrapper</td></tr>
+            <tr><td>Groenlandia parece África</td><td>Proyección de igual área para comparar; Mercator solo para navegar</td><td>Mapshaper</td></tr>
+            <tr><td>Celdas o polígonos</td><td>Vector para límites y puntos; ráster para lo que varía de forma continua</td><td>QGIS</td></tr>
+            <tr><td>El archivo no se abre</td><td>GeoJSON o TopoJSON; el Shapefile, con todos sus archivos</td><td>geojson.io, Mapshaper</td></tr>
+            <tr><td>Media España en gris</td><td>Unir por código INE de cinco cifras, como texto</td><td>Datawrapper, Mapshaper</td></tr>
+            <tr><td>El mapa tarda en cargar</td><td>Simplificar con topología, entre el 3 y el 10 %</td><td>Mapshaper</td></tr>
+            <tr><td>Un pueblo decide la escala</td><td>Cortes naturales redondeados; filtrar o avisar de los municipios pequeños</td><td>Datawrapper</td></tr>
+            <tr><td>Lo grande parece mucho</td><td>Símbolos proporcionales o cartograma para absolutos</td><td>Datawrapper</td></tr>
+            <tr><td>No se sabe qué es</td><td>Pocas referencias, en gris, y título con la conclusión</td><td>Datawrapper, QGIS</td></tr>
+            <tr><td>Coordenadas sin fuente</td><td>Geocodificador oficial y comprobación de punto en polígono</td><td>CartoCiudad, QGIS</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lecturas aparece" style="margin-top:3.5rem">
+        <p class="lecturas__titulo">Nota de método</p>
+        <p class="lecturas__intro">Datos del INE, «Medición del número de viviendas turísticas en España y su capacidad» (estadística experimental), mayo de 2026: tablas 39363 (viviendas y plazas por municipio) y 39366 (porcentaje sobre el total de viviendas). La suma de los municipios da 341.001, igual que el total nacional y que la tabla provincial de la clase 4. Cuatro municipios aparecen en la tabla sin dato (Cesuras, Oza dos Ríos, Cerdedo y Cotobade): se fusionaron en 2013 y 2016 y sus viviendas están en los municipios resultantes. Los límites son del IGN, en la versión de es-atlas (8.213 polígonos, incluidos 82 territorios compartidos que no son municipio). Para simplificar y para la prueba de la IA se usan los contornos a resolución completa del IGN, vía CartoCiudad. La prueba de la IA se hizo el 8 de diciembre de 2026 con Claude Opus 5.5, sin búsqueda en internet y antes de consultar las coordenadas de referencia. Es una prueba, no un estudio: otro modelo, otro día u otra pregunta darían otros resultados.</p>
+      </div>
+
+      <div class="rejilla rejilla--2" style="margin-top:3rem">
+        <a class="ficha aparece" href="../clase4/#cierre">
+          <p class="ficha__antetitulo">Volver</p>
+          <p class="ficha__titulo">Clase 4: limpiar, cruzar y pintar</p>
+          <p class="ficha__ejemplo">Donde empezó todo: las viviendas turísticas por provincia, los archivos sucios y los tres tipos de mapa.</p>
+          <span class="ficha__enlace">Ir a la clase 4 →</span>
+        </a>
+        <a class="ficha aparece" href="../narrativas/" style="--retraso:1">
+          <p class="ficha__antetitulo">Otra ruta opcional</p>
+          <p class="ficha__titulo">Más allá del gráfico</p>
+          <p class="ficha__ejemplo">Diez recursos de narrativa visual, del scrollytelling al 3D, con las alertas ES-Alert como hilo.</p>
+          <span class="ficha__enlace">Abrir la ruta de narrativas →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>
